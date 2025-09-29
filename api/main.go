@@ -7,19 +7,19 @@ import (
 )
 
 func main() {
-	r := gin.Default()
+	router := gin.Default()
 
 	// Health check endpoint
-	r.GET("/", func(c *gin.Context) {
+	router.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{"message": "API is running!"})
 	})
 
 	// Main POST endpoint
-	r.POST("/collection-event", handlers.CreateCollectionEvent)
+	router.POST("/events", handlers.CreateCollectionEvent)
 
 	// GET endpoint to query all blockchain events
-	r.GET("/collection-events", handlers.GetAllBlockchainEvents)
+	router.GET("/events", handlers.GetAllBlockchainEvents)
 
 	// Start server on port 8080
-	r.Run(":8080")
+	router.Run(":8080")
 }
